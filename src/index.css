@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0f172a;
+  background-color: #f7f3ea;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255, 179, 71, 0.2), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(255, 91, 91, 0.18), transparent 45%),
+    linear-gradient(180deg, #f7f3ea 0%, #ffffff 60%, #eef6ff 100%);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Archivo Black', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-asphalt px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-neon transition hover:-translate-y-0.5 hover:bg-steel;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-asphalt/20 bg-white/70 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-asphalt transition hover:-translate-y-0.5 hover:bg-white;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/70 bg-white/80 p-6 shadow-glow backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-neon;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-steel;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 12px 25px rgba(15, 23, 42, 0.25);
+  }
+
+  .bg-noise {
+    background-image:
+      linear-gradient(transparent, transparent),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+}
